@@ -1,27 +1,30 @@
 import { interpolate } from "remotion";
-import { codeBlocks } from "./CodeDataForTest";
 import SyntaxHighlighter from "react-syntax-highlighter";
 import { atomOneDark } from "react-syntax-highlighter/dist/esm/styles/hljs";
 
-export const enhancedCodeBlocks = codeBlocks.map((block, index) => ({
-  ...block,
-  timing: index * 60, // Each step takes 60 frames
-  fadeInDuration: 20,
-  typingDuration: 30,
-}));
+interface CodeEditorProps {
+  frame: number;
+  codeBlocks: {
+    title: string;
+    code: { x: number; y: number; text: string; isNew: boolean }[];
+  }[];
+}
 
-export const CodeEditor: React.FC<{ frame: number }> = ({ frame }) => {
+export const CodeEditor: React.FC<CodeEditorProps> = ({
+  frame,
+  codeBlocks,
+}) => {
+  const enhancedCodeBlocks = codeBlocks.map((block, index) => ({
+    ...block,
+    timing: index * 60, // Each step takes 60 frames
+    fadeInDuration: 20,
+    typingDuration: 30,
+  }));
+
   const currentBlockIndex = Math.floor(frame / 60);
   const currentBlock = enhancedCodeBlocks[currentBlockIndex];
 
   if (!currentBlock) return null;
-
-  // const progress = interpolate(
-  //   frame % 60,
-  //   [0, currentBlock.fadeInDuration],
-  //   [0, 1],
-  // { extrapolateRight: "clamp" }
-  // );
 
   const typingProgress = interpolate(
     frame % 60,
@@ -86,8 +89,6 @@ export const CodeEditor: React.FC<{ frame: number }> = ({ frame }) => {
           padding: "1rem",
           fontFamily: "monospace",
           color: "#e0e0e0",
-          // opacity: progress,
-          // transform: `translateY(${(1 - progress) * 20}px)`,
           flex: 1,
           overflow: "auto",
         }}

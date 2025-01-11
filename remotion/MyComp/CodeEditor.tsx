@@ -8,11 +8,13 @@ interface CodeEditorProps {
     title: string;
     code: { x: number; y: number; text: string; isNew: boolean }[];
   }[];
+  fontSize: number; // Add fontSize prop
 }
 
 export const CodeEditor: React.FC<CodeEditorProps> = ({
   frame,
   codeBlocks,
+  fontSize, // Destructure fontSize prop
 }) => {
   const enhancedCodeBlocks = codeBlocks.map((block, index) => ({
     ...block,
@@ -78,7 +80,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
         </div>
         <div
-          style={{ color: "#9e9e9e" }}
+          style={{ color: "#9e9e9e", fontSize: `${fontSize}px` }}
           className="absolute left-1/2 transform -translate-x-1/2"
         >
           {currentBlock.title}
@@ -91,6 +93,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           color: "#e0e0e0",
           flex: 1,
           overflow: "auto",
+          fontSize: `${fontSize}px`, // Apply fontSize
         }}
       >
         <SyntaxHighlighter

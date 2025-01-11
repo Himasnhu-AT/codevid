@@ -19,7 +19,7 @@ export const RemotionRoot: React.FC = () => {
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
-        defaultProps={{ codeBlocks }}
+        defaultProps={{ codeBlocks, fontSize: 16 }} // Set default fontSize
       />
     </>
   );

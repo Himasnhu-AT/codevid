@@ -1,4 +1,5 @@
 import { registerRoot } from "remotion";
-import { Wrapper } from "./Wrapper";
+import { RemotionRoot } from "./Root";
+import "../src/app/globals.css";
 
-registerRoot(Wrapper);
+registerRoot(RemotionRoot);
